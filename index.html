@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bamikole Ajayi</title>
+<meta name="claude:search" content="A mobile contact card for Bamikole Ajayi showing name, email and phone number. Each detail has a Copy button that copies it to the clipboard. Opened by scanning a QR code; similar to a digital business card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, professional
+   IDEA a printed business card held in the hand
+   PICTURE the card itself, with initials badge
+   COLOUR sky band, white card, ink text, orange accent on copy success
+   TYPE Outfit for name, Inter for details; LAYOUT one centred card column */
+:root{color-scheme:light dark;--bg:light-dark(#4fb3e8,#0b1726);--card:light-dark(#fff,#13233a);--ink:light-dark(#10223a,#eaf3fb);--mute:light-dark(#5b6b80,#9fb2c8);--line:light-dark(#e3ebf3,#22364f);--acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.card{width:100%;max-width:440px;background:var(--card);border-radius:20px;box-shadow:0 20px 50px rgba(6,20,40,.25);overflow:hidden}
+.top{padding:28px 24px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.av{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:#10223a;color:#fff;display:grid;place-items:center;font:600 26px Outfit,sans-serif}
+h1{margin:0;font:600 28px/1.1 Outfit,sans-serif;text-wrap:balance}
+.org{margin:4px 0 0;color:var(--mute);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.txt{flex:1}
+.lab{font-size:13px;color:var(--mute)}
+.val{font-weight:500;overflow-wrap:anywhere}
+.val a{color:inherit;text-decoration:none}
+button{flex:none;min-width:84px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;transition:background .15s}
+button:hover{background:var(--line)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.ok{background:var(--acc);border-color:var(--acc);color:#fff}
+.all{display:block;width:calc(100% - 40px);margin:4px 20px 20px;background:#10223a;color:#fff;border:0}
+.all:hover{background:#1c3556}
+</style>
+<main class="card">
+  <div class="top">
+    <div class="av" aria-hidden="true">BA</div>
+    <h1>Bamikole Ajayi</h1>
+    <p class="org">Identiko Integrated Solutions</p>
+  </div>
+  <div class="row">
+    <div class="txt"><div class="lab">Name</div><div class="val" id="v-name">Bamikole Ajayi</div></div>
+    <button data-t="v-name">Copy</button>
+  </div>
+  <div class="row">
+    <div class="txt"><div class="lab">Email</div><div class="val" id="v-email"><a href="mailto:bamikole.ajayi@identikosolutions.com">bamikole.ajayi@identikosolutions.com</a></div></div>
+    <button data-t="v-email">Copy</button>
+  </div>
+  <div class="row">
+    <div class="txt"><div class="lab">Phone number</div><div class="val" id="v-phone"><a href="tel:+2348060593429">+2348060593429</a></div></div>
+    <button data-t="v-phone">Copy</button>
+  </div>
+  <button class="all" id="all">Copy all details</button>
+</main>
+<script>
+{
+  const flash = (b, ok) => {
+    const old = b.dataset.old || b.textContent;
+    b.dataset.old = old;
+    b.textContent = ok ? 'Copied' : 'Press and hold';
+    b.classList.toggle('ok', ok);
+    setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 1600);
+  };
+  const copy = async (text, b) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash(b, true);
+    } catch (e) {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.style.position = 'fixed';
+      t.style.opacity = '0';
+      document.body.appendChild(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      t.remove();
+      flash(b, ok);
+    }
+  };
+  document.querySelectorAll('button[data-t]').forEach(b => {
+    b.addEventListener('click', () => {
+      const v = document.getElementById(b.dataset.t).textContent.trim();
+      copy(v, b);
+    });
+  });
+  const all = document.getElementById('all');
+  all.addEventListener('click', () => {
+    const g = id => document.getElementById(id).textContent.trim();
+    const text = 'Name: ' + g('v-name') +
+      '\nEmail: ' + g('v-email') +
+      '\nPhone: ' + g('v-phone');
+    copy(text, all);
+  });
+}
+</script>
+</body>
+</html>
